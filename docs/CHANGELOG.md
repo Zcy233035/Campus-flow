@@ -1,0 +1,32 @@
+# Changelog
+
+## v1.6 (2026-11-23)
+
+- **Fixed gridlock.** v1.5 completions fell as demand rose (29,000 arrivals → 235 completed in 40 min).
+  Added: kept-clear device mouths, use-the-device-you-reached, counter-flow cell swapping,
+  bidirectional gate hand-over, outbound buffer before the gates, and 60% platform admission. Trip
+  ends moved to the 4/F landing (inbound) and the gate (outbound). Throughput now rises with
+  demand and levels off at device capacity.
+- **Four strategies:** ① fixed bidirectional, ② fixed half split (gates aligned with escalators),
+  ③ Jev, ④ flow rule on the last 5 minutes of arrivals (replaces the old queue-pressure rule; same
+  inputs and cadence as Jev).
+- Batch experiments rewritten (`experiments.mjs`): five scenarios × five seeds, Jev included when a
+  key is present. Shared Jev HTTP client (`src/jev-api.mjs`).
+- Docs rewritten in English; obsolete v1.x results removed (kept in the project archive).
+
+## v1.5 (2026-10-26)
+
+Jev integration through a local Node bridge (`server.mjs`); no key configured, fixture tests only.
+
+## v1.4 (2026-10-19)
+
+Turning approach corridor (long hall → forecourt → gates → escalators) from the group's annotated
+sketch; fixed-total triangular peak demand; 25 tests.
+
+## v1.3 / v1.2 (2026-10-19)
+
+Public hall extended to the right of the gates; course-capacity reference (29,000 / 31,000).
+
+## v1 (2026-10-19, withdrawn)
+
+Gates were placed perpendicular to the escalators, which was wrong. All v1 results are withdrawn.

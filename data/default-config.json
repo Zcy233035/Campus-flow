@@ -1,0 +1,51 @@
+{
+  "seed": 2340,
+  "duration": 900,
+  "scenario": "morning",
+  "scale": 1,
+  "service": 1.5,
+  "clearance": 0.7,
+  "walkSpeed": 1.25,
+  "escalatorSpeed": 0.5,
+  "bufferCapacity": 100,
+  "gateSwitch": 3,
+  "escalatorSwitch": 12,
+  "minHold": 60,
+  "policy": "baseline",
+  "layoutVersion": 4,
+  "lobbyExtensionWidth": 60,
+  "lobbyApproachDepth": 20,
+  "gateXs": [
+    8,
+    12,
+    16,
+    20
+  ],
+  "gateRow": 10,
+  "escalatorXs": [
+    8,
+    12,
+    16,
+    20
+  ],
+  "groundWidth": 28,
+  "groundDepth": 24,
+  "upperZ": 40,
+  "upperDepth": 12,
+  "upperMinX": 0,
+  "upperMaxX": 28,
+  "stairStartZ": 24,
+  "rise": 4.2,
+  "gates": [
+    "B",
+    "B",
+    "B",
+    "B"
+  ],
+  "escalators": [
+    "U",
+    "D",
+    "D",
+    "U"
+  ]
+}

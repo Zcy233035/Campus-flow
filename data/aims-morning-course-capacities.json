@@ -1,0 +1,698 @@
+[
+  {
+    "subject": "AC",
+    "course": "3202",
+    "title": "Corporate Accounting I",
+    "cap": "390"
+  },
+  {
+    "subject": "AC",
+    "course": "4382",
+    "title": "Contemporary Accounting and Business Issues: Global Perspectives",
+    "cap": "50"
+  },
+  {
+    "subject": "AC",
+    "course": "5511",
+    "title": "Financial and Management Accounting",
+    "cap": "465"
+  },
+  {
+    "subject": "AC",
+    "course": "5690",
+    "title": "Corporate Governance",
+    "cap": "760"
+  },
+  {
+    "subject": "AC",
+    "course": "6691",
+    "title": "Companies and Securities Regulations and Practice",
+    "cap": "130"
+  },
+  {
+    "subject": "BME",
+    "course": "2105",
+    "title": "Introduction to Biomedical Engineering",
+    "cap": "90"
+  },
+  {
+    "subject": "BMS",
+    "course": "2001",
+    "title": "Medical Microbiology",
+    "cap": "48"
+  },
+  {
+    "subject": "BMS",
+    "course": "2202",
+    "title": "Diversity of Life and Evolution",
+    "cap": "118"
+  },
+  {
+    "subject": "BMS",
+    "course": "8001",
+    "title": "Research Ethics and Methodology",
+    "cap": "45"
+  },
+  {
+    "subject": "LC",
+    "course": "0200A",
+    "title": "English for Academic Purposes 1",
+    "cap": "1185"
+  },
+  {
+    "subject": "CHEM",
+    "course": "4035",
+    "title": "Environmental Measurements",
+    "cap": "50"
+  },
+  {
+    "subject": "CHEM",
+    "course": "4035A",
+    "title": "Environmental Measurements",
+    "cap": "5"
+  },
+  {
+    "subject": "CAH",
+    "course": "2536",
+    "title": "Intangible Heritages and Indigenous Cultures",
+    "cap": "95"
+  },
+  {
+    "subject": "CAH",
+    "course": "3187",
+    "title": "Contemporary Chinese Literature",
+    "cap": "50"
+  },
+  {
+    "subject": "CA",
+    "course": "2674",
+    "title": "Construction Materials",
+    "cap": "200"
+  },
+  {
+    "subject": "CA",
+    "course": "3732",
+    "title": "Fire Engineering and Piped Services",
+    "cap": "48"
+  },
+  {
+    "subject": "CA",
+    "course": "4424",
+    "title": "Strategic BIM Management in Smart Construction",
+    "cap": "55"
+  },
+  {
+    "subject": "CA",
+    "course": "4737",
+    "title": "Fire Science and Modelling",
+    "cap": "43"
+  },
+  {
+    "subject": "CA",
+    "course": "8022",
+    "title": "Research Methodology and Ethics",
+    "cap": "80"
+  },
+  {
+    "subject": "CA",
+    "course": "8022M",
+    "title": "Research Methodology and Ethics",
+    "cap": "10"
+  },
+  {
+    "subject": "VM",
+    "course": "2001",
+    "title": "One Health",
+    "cap": "65"
+  },
+  {
+    "subject": "VM",
+    "course": "4000",
+    "title": "Host, Agent and Defence",
+    "cap": "41"
+  },
+  {
+    "subject": "CB",
+    "course": "2100",
+    "title": "Introduction to Financial Accounting",
+    "cap": "560"
+  },
+  {
+    "subject": "CB",
+    "course": "2101",
+    "title": "Introduction to Managerial Accounting",
+    "cap": "1121"
+  },
+  {
+    "subject": "CB",
+    "course": "2203",
+    "title": "Data-driven Business Modeling",
+    "cap": "1050"
+  },
+  {
+    "subject": "CB",
+    "course": "2240",
+    "title": "Introduction to Business Programming in Python",
+    "cap": "846"
+  },
+  {
+    "subject": "CB",
+    "course": "2400",
+    "title": "Microeconomics",
+    "cap": "850"
+  },
+  {
+    "subject": "CLA",
+    "course": "5001",
+    "title": "Cross Sectoral Leadership",
+    "cap": "225"
+  },
+  {
+    "subject": "CS",
+    "course": "1102",
+    "title": "Introduction to Computer Studies",
+    "cap": "337"
+  },
+  {
+    "subject": "CS",
+    "course": "1302",
+    "title": "Introduction to Computer Programming",
+    "cap": "526"
+  },
+  {
+    "subject": "CS",
+    "course": "1302A",
+    "title": "Introduction to Computer Programming",
+    "cap": "225"
+  },
+  {
+    "subject": "CS",
+    "course": "1315",
+    "title": "Introduction to Computer Programming",
+    "cap": "204"
+  },
+  {
+    "subject": "CS",
+    "course": "2115",
+    "title": "Computer Organization",
+    "cap": "299"
+  },
+  {
+    "subject": "CS",
+    "course": "2117",
+    "title": "Foundation of Cybersecurity",
+    "cap": "60"
+  },
+  {
+    "subject": "CS",
+    "course": "2334",
+    "title": "Data Structures for Data Science",
+    "cap": "156"
+  },
+  {
+    "subject": "CS",
+    "course": "3334",
+    "title": "Data Structures",
+    "cap": "280"
+  },
+  {
+    "subject": "MS",
+    "course": "3252",
+    "title": "Regression Analysis",
+    "cap": "220"
+  },
+  {
+    "subject": "MS",
+    "course": "3322",
+    "title": "Quality Management",
+    "cap": "100"
+  },
+  {
+    "subject": "MS",
+    "course": "4224",
+    "title": "Enterprise Data Mining",
+    "cap": "160"
+  },
+  {
+    "subject": "MS",
+    "course": "5215",
+    "title": "AI-Enhanced Business Analytics with Excel and Python",
+    "cap": "453"
+  },
+  {
+    "subject": "MS",
+    "course": "5217",
+    "title": "Statistical Data Analysis",
+    "cap": "494"
+  },
+  {
+    "subject": "MS",
+    "course": "5218",
+    "title": "Applied Linear Statistical Models",
+    "cap": "274"
+  },
+  {
+    "subject": "MS",
+    "course": "6325",
+    "title": "Operations Management",
+    "cap": "272"
+  },
+  {
+    "subject": "EF",
+    "course": "2452",
+    "title": "Mathematics for Economics and Finance",
+    "cap": "221"
+  },
+  {
+    "subject": "EF",
+    "course": "3520",
+    "title": "Stochastic Calculus for Finance",
+    "cap": "50"
+  },
+  {
+    "subject": "EF",
+    "course": "5042",
+    "title": "Corporate Finance",
+    "cap": "460"
+  },
+  {
+    "subject": "EF",
+    "course": "8083",
+    "title": "Empirical Asset Pricing",
+    "cap": "15"
+  },
+  {
+    "subject": "EE",
+    "course": "2000",
+    "title": "Logic Circuit Design",
+    "cap": "231"
+  },
+  {
+    "subject": "EE",
+    "course": "2005",
+    "title": "Electronic Devices and Circuits",
+    "cap": "171"
+  },
+  {
+    "subject": "EE",
+    "course": "4802",
+    "title": "VLSI Circuit Design",
+    "cap": "40"
+  },
+  {
+    "subject": "EE",
+    "course": "5808",
+    "title": "Topics in Computer Graphics",
+    "cap": "160"
+  },
+  {
+    "subject": "EN",
+    "course": "2502",
+    "title": "Language in Social Interaction",
+    "cap": "40"
+  },
+  {
+    "subject": "EN",
+    "course": "2714",
+    "title": "Foundations of Literary Studies",
+    "cap": "40"
+  },
+  {
+    "subject": "GE",
+    "course": "1401",
+    "title": "University English",
+    "cap": "3032"
+  },
+  {
+    "subject": "GE",
+    "course": "2412",
+    "title": "English for the Humanities and Social Sciences",
+    "cap": "300"
+  },
+  {
+    "subject": "GE",
+    "course": "1501",
+    "title": "Chinese Civilisation - History and Philosophy",
+    "cap": "1323"
+  },
+  {
+    "subject": "GE",
+    "course": "2142",
+    "title": "Network Analysis for the Humanities and Social Sciences",
+    "cap": "119"
+  },
+  {
+    "subject": "GE",
+    "course": "1205",
+    "title": "Green Economics",
+    "cap": "240"
+  },
+  {
+    "subject": "GE",
+    "course": "2213",
+    "title": "Understanding Uncertainty and Statistical Reasoning",
+    "cap": "120"
+  },
+  {
+    "subject": "GE",
+    "course": "2265",
+    "title": "Introduction to Marketing",
+    "cap": "160"
+  },
+  {
+    "subject": "GE",
+    "course": "2340",
+    "title": "Artificial Intelligence ��� Past, Present, and Future",
+    "cap": "200"
+  },
+  {
+    "subject": "PH",
+    "course": "8007",
+    "title": "Medical Imaging Instrumentation for Research and Clinical Practice",
+    "cap": "25"
+  },
+  {
+    "subject": "IS",
+    "course": "2023",
+    "title": "Mobile Applications for Business",
+    "cap": "208"
+  },
+  {
+    "subject": "IS",
+    "course": "6620",
+    "title": "Large Language Model with Prompt Engineering for Business",
+    "cap": "120"
+  },
+  {
+    "subject": "IS",
+    "course": "8002",
+    "title": "Foundations of Information Systems Research",
+    "cap": "35"
+  },
+  {
+    "subject": "LW",
+    "course": "2601",
+    "title": "Hong Kong Legal System",
+    "cap": "168"
+  },
+  {
+    "subject": "LW",
+    "course": "3605B",
+    "title": "Administrative Law",
+    "cap": "150"
+  },
+  {
+    "subject": "LW",
+    "course": "5601",
+    "title": "Hong Kong Legal System",
+    "cap": "162"
+  },
+  {
+    "subject": "LW",
+    "course": "5610",
+    "title": "Administrative Law",
+    "cap": "100"
+  },
+  {
+    "subject": "LW",
+    "course": "6137E",
+    "title": "Dissertation",
+    "cap": "80"
+  },
+  {
+    "subject": "LT",
+    "course": "2231",
+    "title": "Introduction to Language Technology",
+    "cap": "104"
+  },
+  {
+    "subject": "MGT",
+    "course": "4310",
+    "title": "Managing Multinationals",
+    "cap": "80"
+  },
+  {
+    "subject": "MKT",
+    "course": "5610",
+    "title": "Marketing Strategy and Planning",
+    "cap": "300"
+  },
+  {
+    "subject": "MSE",
+    "course": "5301",
+    "title": "Instrumentation for Materials Characterization",
+    "cap": "255"
+  },
+  {
+    "subject": "MA",
+    "course": "2172",
+    "title": "Applied Statistics for Sciences and Engineering",
+    "cap": "158"
+  },
+  {
+    "subject": "MA",
+    "course": "2509",
+    "title": "Discrete Mathematics",
+    "cap": "102"
+  },
+  {
+    "subject": "MA",
+    "course": "3521",
+    "title": "Introductory Mathematical Finance",
+    "cap": "80"
+  },
+  {
+    "subject": "MA",
+    "course": "8100",
+    "title": "Analysis in High Dimensions and Applications",
+    "cap": "80"
+  },
+  {
+    "subject": "MNE",
+    "course": "2029",
+    "title": "Electrical and Electronic Principles I",
+    "cap": "200"
+  },
+  {
+    "subject": "MNE",
+    "course": "2110",
+    "title": "Engineering Materials",
+    "cap": "200"
+  },
+  {
+    "subject": "MNE",
+    "course": "2116",
+    "title": "Engineering Graphics",
+    "cap": "228"
+  },
+  {
+    "subject": "MNE",
+    "course": "3046",
+    "title": "Automation Technology",
+    "cap": "175"
+  },
+  {
+    "subject": "MNE",
+    "course": "6132",
+    "title": "Materials in Nuclear Engineering",
+    "cap": "40"
+  },
+  {
+    "subject": "COM",
+    "course": "3107",
+    "title": "Fundamentals of Persuasive Communication",
+    "cap": "145"
+  },
+  {
+    "subject": "COM",
+    "course": "3119",
+    "title": "International Communication",
+    "cap": "139"
+  },
+  {
+    "subject": "COM",
+    "course": "3211",
+    "title": "Business Journalism",
+    "cap": "51"
+  },
+  {
+    "subject": "NS",
+    "course": "5001",
+    "title": "Research Methodology and Ethics",
+    "cap": "90"
+  },
+  {
+    "subject": "NS",
+    "course": "8101",
+    "title": "Research Methodology and Ethics",
+    "cap": "20"
+  },
+  {
+    "subject": "PHY",
+    "course": "1201",
+    "title": "General Physics I",
+    "cap": "435"
+  },
+  {
+    "subject": "PHY",
+    "course": "3231",
+    "title": "Advanced Instrumentation Lab",
+    "cap": "40"
+  },
+  {
+    "subject": "PHY",
+    "course": "8001",
+    "title": "Survival Skills for Research Scientists",
+    "cap": "40"
+  },
+  {
+    "subject": "PLE",
+    "course": "5012",
+    "title": "Conveyancing Practice",
+    "cap": "215"
+  },
+  {
+    "subject": "PIA",
+    "course": "3032",
+    "title": "State and Economy in Asia",
+    "cap": "205"
+  },
+  {
+    "subject": "PIA",
+    "course": "3142",
+    "title": "Global Social Movements",
+    "cap": "55"
+  },
+  {
+    "subject": "PIA",
+    "course": "3241",
+    "title": "Policy Processes and Institutions",
+    "cap": "185"
+  },
+  {
+    "subject": "PIA",
+    "course": "8617",
+    "title": "Research Design, Methodology, and Ethics",
+    "cap": "55"
+  },
+  {
+    "subject": "PED",
+    "course": "1305",
+    "title": "Physical Fitness - Elementary",
+    "cap": "2704"
+  },
+  {
+    "subject": "PED",
+    "course": "1309",
+    "title": "Pilates Mat - Elementary",
+    "cap": "42"
+  },
+  {
+    "subject": "PED",
+    "course": "1310",
+    "title": "Refreshing Yoga -  Elementary",
+    "cap": "42"
+  },
+  {
+    "subject": "PED",
+    "course": "1314",
+    "title": "Chi Running - Elementary",
+    "cap": "10"
+  },
+  {
+    "subject": "PED",
+    "course": "1404",
+    "title": "Archery - Elementary",
+    "cap": "56"
+  },
+  {
+    "subject": "PED",
+    "course": "1502",
+    "title": "Tai Chi Chuan (24 Forms) - Elementary",
+    "cap": "12"
+  },
+  {
+    "subject": "PED",
+    "course": "1503",
+    "title": "Tai Chi Sword (32 Forms) - Elementary",
+    "cap": "12"
+  },
+  {
+    "subject": "PED",
+    "course": "1605",
+    "title": "Tennis - Elementary",
+    "cap": "64"
+  },
+  {
+    "subject": "PED",
+    "course": "2402",
+    "title": "Golf - Improver",
+    "cap": "10"
+  },
+  {
+    "subject": "SM",
+    "course": "1702",
+    "title": "Creative Media Studio I",
+    "cap": "8"
+  },
+  {
+    "subject": "SM",
+    "course": "1702A",
+    "title": "Creative Media Studio IA",
+    "cap": "151"
+  },
+  {
+    "subject": "SM",
+    "course": "2259",
+    "title": "Game and Play Studies",
+    "cap": "38"
+  },
+  {
+    "subject": "SM",
+    "course": "2706",
+    "title": "Critical Theory and Socially Engaged Practices",
+    "cap": "160"
+  },
+  {
+    "subject": "SM",
+    "course": "3701",
+    "title": "Digital Composition",
+    "cap": "40"
+  },
+  {
+    "subject": "SM",
+    "course": "5345",
+    "title": "Introduction to Digital Processes: From Creative Computation to Fabrication",
+    "cap": "37"
+  },
+  {
+    "subject": "SEE",
+    "course": "3208",
+    "title": "Paleobiology: Climate, Environmental, and Biosphere Interactions",
+    "cap": "80"
+  },
+  {
+    "subject": "SS",
+    "course": "2116",
+    "title": "Working with Organizations and Communities",
+    "cap": "45"
+  },
+  {
+    "subject": "SS",
+    "course": "3726",
+    "title": "Designing Experiments in Psychology",
+    "cap": "70"
+  },
+  {
+    "subject": "SYE",
+    "course": "2066",
+    "title": "Professional Engineering Practice",
+    "cap": "110"
+  },
+  {
+    "subject": "CHIN",
+    "course": "1001",
+    "title": "University Chinese I",
+    "cap": "390"
+  }
+]

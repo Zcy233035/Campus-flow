@@ -1,0 +1,15 @@
+{
+  "scope": "partial-details-not-used-by-default; detailed collection stopped per user simplification",
+  "courseIndexCount": 400,
+  "capturedCourses": 1,
+  "parsedMeetingRows": 15,
+  "issues": [],
+  "sources": [
+    {
+      "course": "AC4251",
+      "parsedMeetings": 15,
+      "source": "AC4251.ax.txt",
+      "sha256": "3075cd4d6381cd6fae3f8952906b81023e10ae9f91518303062df7b47d9447a0"
+    }
+  ]
+}

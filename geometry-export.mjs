@@ -1,0 +1,16 @@
+import {BASE,CELL} from './src/engine.mjs';import{writeFile,mkdir}from'node:fs/promises';
+await mkdir('data',{recursive:true});await writeFile('data/default-config.json',JSON.stringify(BASE,null,2));
+const c=BASE,shapes=[],rect=(x,z,w,d,layer,y=0)=>shapes.push({x,z,w,d,layer,y});
+rect(0,0,c.groundWidth*CELL,c.groundDepth*CELL,'LEVEL_3');rect(-c.lobbyExtensionWidth*CELL,-c.lobbyApproachDepth*CELL,(c.lobbyExtensionWidth+c.groundWidth)*CELL,c.lobbyApproachDepth*CELL,'TURNING_APPROACH');rect(c.upperMinX*CELL,c.upperZ*CELL,(c.upperMaxX-c.upperMinX)*CELL,c.upperDepth*CELL,'LEVEL_4',c.rise);
+c.gateXs.forEach(x=>rect(x*CELL,c.gateRow*CELL,.5,.5,'GATES'));
+c.escalatorXs.forEach(x=>rect((x+.5)*CELL-.5,(c.stairStartZ-.5)*CELL,1,(c.upperZ-c.stairStartZ+1)*CELL,'ESCALATORS'));
+let dxf='0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n6\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';for(const s of shapes){const pts=[[s.x,s.z],[s.x+s.w,s.z],[s.x+s.w,s.z+s.d],[s.x,s.z+s.d]];for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4];dxf+=`0\nLINE\n8\n${s.layer}\n10\n${a[0]}\n20\n${a[1]}\n30\n${s.y}\n11\n${b[0]}\n21\n${b[1]}\n31\n${s.y}\n`;}}dxf+='0\nENDSEC\n0\nEOF\n';await writeFile('data/assumed-floorplan.dxf',dxf);
+const cols={TURNING_APPROACH:'#d8f0ea',LEVEL_3:'#e7f0f4',LEVEL_4:'#cfdee7',GATES:'#128b86',ESCALATORS:'#95abb8',COLUMN:'#647887'};let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-c.lobbyExtensionWidth*CELL-2} ${-c.lobbyApproachDepth*CELL-4} ${(c.groundWidth+c.lobbyExtensionWidth)*CELL+4} ${(c.upperZ+c.upperDepth+c.lobbyApproachDepth)*CELL+8}"><title>YEUNG assumed layout, metres; not surveyed</title><style>text{font-family:Arial;font-size:.5px;fill:#334e60}rect{stroke:#627e8d;stroke-width:.07}</style><text x="0" y="${-c.lobbyApproachDepth*CELL-2}" style="font-size:.5px">TURNING HALL v4 — dimensions assumed (m)</text>`;for(const s of shapes)svg+=`<rect x="${s.x}" y="${s.z}" width="${s.w}" height="${s.d}" fill="${cols[s.layer]}"/>`;
+c.gateXs.forEach((x,i)=>svg+=`<text x="${x*CELL}" y="${c.gateRow*CELL-.4}">G${i+1}</text>`);c.escalatorXs.forEach((x,i)=>svg+=`<text x="${x*CELL-.3}" y="16">E${i+1} ${c.escalators[i]==='U'?'UP':'DN'}</text>`);
+svg+=`<text x="${-c.lobbyExtensionWidth*CELL+1}" y="${-c.lobbyApproachDepth*CELL+2}">Open entry → turn → gates</text>`;
+svg+='<text x="3" y="2">3F entrance platform</text><text x="3" y="24">4F classroom side</text><text x="0" y="28">Gates face stairs. Dimensions not surveyed.</text></svg>';await writeFile('data/assumed-floorplan.svg',svg);
+// OBJ reference geometry (Y up). Platform faces and sloping escalator surfaces.
+let obj='# Hypothetical YEUNG geometry; metres, Y up. NOT a surveyed model.\n',index=1;
+for(const s of shapes.filter(s=>s.layer!=='ESCALATORS')){obj+=`o ${s.layer}_${index}\n`;for(const [x,z]of[[s.x,s.z],[s.x+s.w,s.z],[s.x+s.w,s.z+s.d],[s.x,s.z+s.d]])obj+=`v ${x} ${s.y} ${z}\n`;obj+=`f ${index} ${index+3} ${index+2} ${index+1}\n`;index+=4;}
+c.escalatorXs.forEach((x,i)=>{const xx=(x+.5)*CELL,z=(c.stairStartZ-.5)*CELL,zz=(c.upperZ+.5)*CELL;obj+=`o Escalator_${i+1}\nv ${xx-.5} 0 ${z}\nv ${xx-.5} ${c.rise} ${zz}\nv ${xx+.5} ${c.rise} ${zz}\nv ${xx+.5} 0 ${z}\nf ${index} ${index+3} ${index+2} ${index+1}\n`;index+=4;});await writeFile('data/assumed-geometry.obj',obj);
+console.log('Exported editable default config, DXF, SVG and OBJ');

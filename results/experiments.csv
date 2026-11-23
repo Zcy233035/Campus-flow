@@ -1,0 +1,76 @@
+scenario,seed,policy,label,demand,completed,completeIn,completeOut,unfinished,meanWait,p95Wait,totalWaitingPersonMin,switches,exchanges
+"morning",2340,"baseline","1 Fixed bidirectional",1681,1206,1033,173,475,69.96,216.95,2540.6,0,150
+"morning",2340,"balanced","2 Fixed half split",1681,1175,1001,174,506,78.68,254.07,2930.8,0,0
+"morning",2340,"adaptive","4 Flow rule (5-min window)",1681,1432,1259,173,249,57.3,177.86,1701.1,5,10
+"morning",2341,"baseline","1 Fixed bidirectional",1773,1211,1034,177,562,67.55,210.28,2922.7,0,169
+"morning",2341,"balanced","2 Fixed half split",1773,1164,987,177,609,74.63,256.6,3393.5,0,1
+"morning",2341,"adaptive","4 Flow rule (5-min window)",1773,1465,1288,177,308,54.28,179.6,1916.7,5,33
+"morning",2342,"baseline","1 Fixed bidirectional",1770,1212,1016,196,558,74.23,228.13,3255.8,0,138
+"morning",2342,"balanced","2 Fixed half split",1770,1169,973,196,601,79.13,259.35,3730,0,0
+"morning",2342,"adaptive","4 Flow rule (5-min window)",1770,1465,1269,196,305,64.25,215.04,2312.7,5,14
+"morning",2343,"baseline","1 Fixed bidirectional",1756,1221,1040,181,535,71.96,225.6,2881.4,0,207
+"morning",2343,"balanced","2 Fixed half split",1756,1156,974,182,600,84.5,257.08,3553.3,0,0
+"morning",2343,"adaptive","4 Flow rule (5-min window)",1756,1472,1290,182,284,59.67,183.25,1926.1,5,21
+"morning",2344,"baseline","1 Fixed bidirectional",1765,1215,1028,187,550,65.53,214.53,2779,0,149
+"morning",2344,"balanced","2 Fixed half split",1765,1183,994,189,582,70.35,240.93,3163.9,0,0
+"morning",2344,"adaptive","4 Flow rule (5-min window)",1765,1443,1255,188,322,54.23,186.59,1953.9,5,16
+"evening",2340,"baseline","1 Fixed bidirectional",2266,1852,803,1049,414,52.63,154.46,2400.5,0,495
+"evening",2340,"balanced","2 Fixed half split",2266,1942,891,1051,324,44.69,134.34,1965.8,0,4
+"evening",2340,"adaptive","4 Flow rule (5-min window)",2266,1918,874,1044,348,52.59,157.13,2275.5,4,83
+"evening",2341,"baseline","1 Fixed bidirectional",2354,1866,826,1040,488,57.17,158.15,2713.6,0,450
+"evening",2341,"balanced","2 Fixed half split",2354,1919,866,1053,435,55.32,167.31,2553.4,0,1
+"evening",2341,"adaptive","4 Flow rule (5-min window)",2354,1862,818,1044,492,64.84,181.6,2991.6,4,58
+"evening",2342,"baseline","1 Fixed bidirectional",2321,1871,814,1057,450,52.95,154.82,2506.1,0,443
+"evening",2342,"balanced","2 Fixed half split",2321,1906,847,1059,415,52.15,156.14,2430.2,0,10
+"evening",2342,"adaptive","4 Flow rule (5-min window)",2321,1901,851,1050,420,56.71,160.88,2591.1,4,70
+"evening",2343,"baseline","1 Fixed bidirectional",2313,1869,800,1069,444,54.32,157.08,2548.8,0,486
+"evening",2343,"balanced","2 Fixed half split",2313,1902,828,1074,411,50.42,149.15,2381.9,0,5
+"evening",2343,"adaptive","4 Flow rule (5-min window)",2313,1881,817,1064,432,62.21,182.2,2797.4,4,94
+"evening",2344,"baseline","1 Fixed bidirectional",2135,1802,775,1027,333,42.1,124.86,1769.5,0,506
+"evening",2344,"balanced","2 Fixed half split",2135,1861,832,1029,274,37.98,118.63,1553.9,0,8
+"evening",2344,"adaptive","4 Flow rule (5-min window)",2135,1862,844,1018,273,41.88,120.1,1655.6,4,77
+"pulse",2340,"baseline","1 Fixed bidirectional",1401,1319,736,583,82,51.4,164.82,1147.6,0,183
+"pulse",2340,"balanced","2 Fixed half split",1401,1330,735,595,71,58.87,210.9,1306.9,0,5
+"pulse",2340,"adaptive","4 Flow rule (5-min window)",1401,1336,738,598,65,46.57,156.34,1037.8,9,33
+"pulse",2341,"baseline","1 Fixed bidirectional",1455,1340,745,595,115,58.62,182.87,1388.6,0,198
+"pulse",2341,"balanced","2 Fixed half split",1455,1355,748,607,100,69.95,233.41,1638.1,0,1
+"pulse",2341,"adaptive","4 Flow rule (5-min window)",1455,1397,749,648,58,56.05,185.1,1305.7,9,26
+"pulse",2342,"baseline","1 Fixed bidirectional",1501,1381,784,597,120,53.19,168.89,1347.4,0,179
+"pulse",2342,"balanced","2 Fixed half split",1501,1396,784,612,105,58.19,194.72,1443.1,0,2
+"pulse",2342,"adaptive","4 Flow rule (5-min window)",1501,1450,785,665,51,51.04,158.68,1234.6,9,26
+"pulse",2343,"baseline","1 Fixed bidirectional",1455,1350,740,610,105,51.03,159.48,1226,0,191
+"pulse",2343,"balanced","2 Fixed half split",1455,1354,741,613,101,56.11,185.45,1349.6,0,8
+"pulse",2343,"adaptive","4 Flow rule (5-min window)",1455,1404,741,663,51,46.37,144.12,1085.8,9,41
+"pulse",2344,"baseline","1 Fixed bidirectional",1445,1329,734,595,116,49.7,151.53,1197.4,0,175
+"pulse",2344,"balanced","2 Fixed half split",1445,1336,737,599,109,57.65,189.03,1365.7,0,2
+"pulse",2344,"adaptive","4 Flow rule (5-min window)",1445,1390,738,652,55,47.47,154.67,1104,9,23
+"two-way-3k",2340,"baseline","1 Fixed bidirectional",6000,5542,2542,3000,458,596.37,1240.23,65985.2,0,1590
+"two-way-3k",2340,"balanced","2 Fixed half split",6000,5906,2906,3000,94,587.07,1275.01,60157.3,0,1
+"two-way-3k",2340,"adaptive","4 Flow rule (5-min window)",6000,5871,2871,3000,129,602.55,1289.12,62246.3,4,107
+"two-way-3k",2341,"baseline","1 Fixed bidirectional",6000,5494,2494,3000,506,592.22,1243.7,66050.1,0,1640
+"two-way-3k",2341,"balanced","2 Fixed half split",6000,5903,2903,3000,97,574.88,1264.59,59022.7,0,0
+"two-way-3k",2341,"adaptive","4 Flow rule (5-min window)",6000,5869,2869,3000,131,588.73,1259.01,60829.4,4,96
+"two-way-3k",2342,"baseline","1 Fixed bidirectional",6000,5544,2544,3000,456,595.47,1247.54,65766.3,0,1904
+"two-way-3k",2342,"balanced","2 Fixed half split",6000,5905,2905,3000,95,579.15,1261.5,59409.2,0,1
+"two-way-3k",2342,"adaptive","4 Flow rule (5-min window)",6000,5877,2877,3000,123,593.76,1279.62,61263.9,4,111
+"two-way-3k",2343,"baseline","1 Fixed bidirectional",6000,5517,2517,3000,483,603.36,1254.81,66894.3,0,1685
+"two-way-3k",2343,"balanced","2 Fixed half split",6000,5895,2895,3000,105,587.25,1283.77,60290.5,0,1
+"two-way-3k",2343,"adaptive","4 Flow rule (5-min window)",6000,5867,2867,3000,133,597.14,1277.38,61771.1,4,80
+"two-way-3k",2344,"baseline","1 Fixed bidirectional",6000,5520,2520,3000,480,601.9,1256.05,66661.4,0,1788
+"two-way-3k",2344,"balanced","2 Fixed half split",6000,5891,2891,3000,109,580.44,1255.88,59796.6,0,0
+"two-way-3k",2344,"adaptive","4 Flow rule (5-min window)",6000,5870,2870,3000,130,590.15,1268.33,61000.8,4,117
+"peak-am",2340,"baseline","1 Fixed bidirectional",30000,4086,3086,1000,25914,712.99,1824.04,803854.3,0,900
+"peak-am",2340,"balanced","2 Fixed half split",30000,4074,3074,1000,25926,703.7,1845.24,803786.4,0,0
+"peak-am",2340,"adaptive","4 Flow rule (5-min window)",30000,5453,4453,1000,24547,818.29,1827.29,782843.8,5,121
+"peak-am",2341,"baseline","1 Fixed bidirectional",30000,4086,3086,1000,25914,707.3,1824.2,801623.4,0,814
+"peak-am",2341,"balanced","2 Fixed half split",30000,4077,3077,1000,25923,702.47,1843.79,801784.4,0,0
+"peak-am",2341,"adaptive","4 Flow rule (5-min window)",30000,5457,4457,1000,24543,811.77,1821.6,780266.2,5,96
+"peak-am",2342,"baseline","1 Fixed bidirectional",30000,4088,3088,1000,25912,708.05,1832.05,803140.6,0,875
+"peak-am",2342,"balanced","2 Fixed half split",30000,4080,3080,1000,25920,707.04,1846.55,803516.6,0,0
+"peak-am",2342,"adaptive","4 Flow rule (5-min window)",30000,5453,4453,1000,24547,821.87,1826.44,782690,5,158
+"peak-am",2343,"baseline","1 Fixed bidirectional",30000,4075,3075,1000,25925,698.61,1827.55,801881.3,0,644
+"peak-am",2343,"balanced","2 Fixed half split",30000,4077,3077,1000,25923,703.27,1841.17,802466.4,0,0
+"peak-am",2343,"adaptive","4 Flow rule (5-min window)",30000,5458,4458,1000,24542,813.5,1818.86,781087.5,5,78
+"peak-am",2344,"baseline","1 Fixed bidirectional",30000,4080,3080,1000,25920,715.93,1832.84,803816.7,0,982
+"peak-am",2344,"balanced","2 Fixed half split",30000,4077,3077,1000,25923,707.19,1844.89,803549.9,0,0
+"peak-am",2344,"adaptive","4 Flow rule (5-min window)",30000,5446,4446,1000,24554,819.6,1831.27,782530.3,5,136
