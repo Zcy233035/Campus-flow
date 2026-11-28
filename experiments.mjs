@@ -14,7 +14,8 @@ const STRATEGIES=[['baseline','1 Fixed bidirectional'],['balanced','2 Fixed half
 const peak=(inbound,outbound)=>{const r=upperBoundDemand({inbound,outbound});return {duration:2400,schedule:r.schedule,fixedArrivals:r.fixedArrivals,demandProvenance:r};};
 const SCENARIOS=[
  {id:'morning',label:'Synthetic morning (15 min, inbound-heavy)',cfg:{scenario:'morning',duration:900}},
- {id:'evening',label:'Synthetic evening (15 min, two-way)',cfg:{scenario:'evening',duration:900}},
+ {id:'noon',label:'Synthetic noon (15 min, two-way)',cfg:{scenario:'noon',duration:900}},
+ {id:'evening',label:'Synthetic dismissal (15 min, exit-heavy)',cfg:{scenario:'evening',duration:900}},
  {id:'pulse',label:'Synthetic pulse (15 min, in-surge then out-surge)',cfg:{scenario:'pulse',duration:900}},
  {id:'two-way-3k',label:'Peak 3,000 in / 3,000 out (20 + 20 min)',cfg:peak(3000,3000)},
  {id:'peak-am',label:'Peak 29,000 in / 1,000 out (20 + 20 min, stress)',cfg:peak(29000,1000)},

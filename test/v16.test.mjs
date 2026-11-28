@@ -20,17 +20,19 @@ test('heavy counter-flow keeps moving until the end of the run (no permanent gri
  const s=peakRun(3000,3000,'baseline');const tail=s.history.filter(h=>h.time>=s.c.duration-300);
  assert.ok(tail.at(-1).completed>tail[0].completed,'no completions in the last five minutes');
 });
-test('strategy 1 and 2 fix their device directions at construction',()=>{
- const a=new Simulation({policy:'baseline',gates:['I','O','I','O'],duration:60,scale:0});assert.deepEqual(a.gates.map(g=>g.mode),['B','B','B','B']);
- const b=new Simulation({policy:'balanced',escalators:['U','U','U','D'],duration:60,scale:0});
- assert.deepEqual(b.escalators.map(e=>e.mode),['U','D','D','U']);assert.deepEqual(b.gates.map(g=>g.mode),['I','O','O','I']);
+test('strategy 1 keeps five bidirectional gates; 2/3/4 all start from the fixed split',()=>{
+ const a=new Simulation({policy:'baseline',gates:['I','O','I','O','I'],duration:60,scale:0});assert.deepEqual(a.gates.map(g=>g.mode),['B','B','B','B','B']);assert.deepEqual(a.escalators.map(e=>e.mode),['U','D','D','U']);
+ for(const policy of ['balanced','jev','adaptive']){const b=new Simulation({policy,duration:60,scale:0});
+  assert.deepEqual(b.gates.map(g=>g.mode),['O','O','I','I','I'],policy);assert.deepEqual(b.escalators.map(e=>e.mode),['D','D','U','U'],policy);}
 });
-test('strategy 4 plan: arrival share in the window sets up-escalators; gates follow escalators',()=>{
+test('strategy 4 plan: the window share sets up-escalators and entry gates independently',()=>{
  assert.equal(flowPlan(5,5,['U','D','D','U']),null,'too few arrivals');
- const heavy=flowPlan(970,30,['U','D','D','U'],['B','B','B','B']);assert.equal(heavy.up,3);assert.deepEqual(heavy.escalators,['U','U','D','U']);assert.deepEqual(heavy.gates,['I','I','O','I']);
- const even=flowPlan(500,500,['U','D','D','U'],['B','B','B','B']);assert.deepEqual(even.escalators,['U','D','D','U']);assert.deepEqual(even.gates,['I','O','O','I']);
- assert.equal(flowPlan(600,400,['U','D','D','U'],['I','O','O','I']),null,'hysteresis keeps 2 up at 60% inbound');
- assert.equal(flowPlan(100,900,['U','D','D','U'],['I','O','O','I']).up,1);
+ const heavy=flowPlan(970,30,['U','D','D','U'],['B','B','B','B','B']);assert.equal(heavy.up,3);assert.equal(heavy.gatesIn,4);
+ assert.deepEqual(heavy.escalators,['U','U','D','U']);assert.deepEqual(heavy.gates,['O','I','I','I','I']);
+ const split=flowPlan(420,580,['U','D','D','U'],['O','O','I','I','I']);
+ assert.deepEqual(split.escalators,['U','D','D','U'],'escalators keep 2 up');assert.deepEqual(split.gates,['O','O','O','I','I'],'gates move without any escalator');
+ assert.equal(flowPlan(600,400,['U','D','D','U'],['O','O','I','I','I']),null,'hysteresis keeps 2 up and 3 entry gates');
+ assert.equal(flowPlan(100,900,['U','D','D','U'],['O','O','I','I','I']).up,1);
 });
 test('strategy 4 waits for 300 s of history and only counts past arrivals',()=>{
  const events=Array.from({length:400},(_,i)=>({id:i,at:i<200?10+i:FLOW_WINDOW+5+i,dir:'in',u:.5,speed:1}));

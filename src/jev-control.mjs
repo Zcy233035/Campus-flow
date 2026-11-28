@@ -1,4 +1,5 @@
 // Only observations through sim.t enter the decision state. No future schedule.
+import {GATE_COUNT,ESC_COUNT,PATTERNS} from './engine.mjs';
 export const JEV_WINDOW=300, JEV_INTERVAL=30, JEV_CONFIDENCE=.65;
 export function observationWindow(s){
  const start=Math.max(0,s.t-JEV_WINDOW),bins=Array.from({length:5},(_,i)=>({from:s.t-300+i*60,to:s.t-240+i*60,in:0,out:0}));
@@ -18,32 +19,39 @@ export function validateState(s){
  if(!Array.isArray(s.bins)||s.bins.length!==5)throw Error('人流窗口必须包含5个一分钟区间');
  const nonneg=x=>Number.isFinite(x)&&x>=0;
  s.bins.forEach((b,i)=>{if(b.from!==s.time-300+i*60||b.to!==b.from+60||!['in','out'].every(k=>Number.isInteger(b[k])&&b[k]>=0))throw Error('人流区间无效');});
- for(const [key,allowed]of [['gates',['I','O','B']],['escalators',['U','D']]]){
-  if(!Array.isArray(s[key])||s[key].length!==4)throw Error('必须有4台设备');
+ for(const [key,allowed,count]of [['gates',['I','O','B'],GATE_COUNT],['escalators',['U','D'],ESC_COUNT]]){
+  if(!Array.isArray(s[key])||s[key].length!==count)throw Error(`必须有 ${count} 台设备`);
   s[key].forEach(d=>{if(!allowed.includes(d.mode)||(d.pending!==null&&!allowed.includes(d.pending))||!nonneg(d.holdRemaining)||!nonneg(d.queueIn)||!nonneg(d.queueOut))throw Error('设备状态无效');});
  }
- if(s.gateTargets!==null&&s.gateTargets!==undefined&&(!Array.isArray(s.gateTargets)||s.gateTargets.length!==4||!s.gateTargets.every(v=>['I','O','B'].includes(v))||!s.gateTargets.some(v=>v!=='O')||!s.gateTargets.some(v=>v!=='I')))throw Error('闸机目标无效');
+ if(s.gateTargets!==null&&s.gateTargets!==undefined&&(!Array.isArray(s.gateTargets)||s.gateTargets.length!==GATE_COUNT||!s.gateTargets.every(v=>['I','O','B'].includes(v))||!s.gateTargets.some(v=>v!=='O')||!s.gateTargets.some(v=>v!=='I')))throw Error('闸机目标无效');
  if(!s.queues||!['in','out','external','buffer','bufferCapacity'].every(k=>nonneg(s.queues[k])))throw Error('队列状态无效');
  return s;
 }
-const combinations=alphabet=>{let rows=[[]];for(let i=0;i<4;i++)rows=rows.flatMap(a=>alphabet.map(v=>[...a,v]));return rows;};
+const blockPlan=n=>Array.from({length:GATE_COUNT},(_,i)=>i>=GATE_COUNT-n?'I':'O');
+const distance=(a,b)=>a.filter((v,i)=>v!==b[i]).length;
 export function candidatePlans(state){
  validateState(state);const keep=devices=>devices.map(d=>d.pending??d.mode);
  const gateKeep=state.gateTargets??keep(state.gates),escKeep=keep(state.escalators);
  const available=(ds,plan)=>ds.every((d,i)=>(!d.pending&&d.holdRemaining===0)||plan[i]===(d.pending??d.mode));
  const gates={KEEP:gateKeep},escalators={KEEP:escKeep};
- if(!state.gateTransition&&!state.gates.some(d=>d.pending))for(const p of combinations(['I','O','B'])){
-  if(p.some(x=>x!=='O')&&p.some(x=>x!=='I')&&available(state.gates,p)&&p.join('')!==gateKeep.join(''))gates[p.join('')]=p;
+ // Two integers instead of two mode vectors: how many of the five gates open for entry (1-4, always
+ // the right-hand block) and how many of the four escalators run up (1-3, best-matching pattern).
+ // 3^5 x 3^4 raw combinations cannot fit in one request, and this is the same action space as
+ // strategy 4, so "AI vs rule" stays like-for-like.
+ if(!state.gateTransition&&!state.gates.some(d=>d.pending))for(const n of [1,2,3,4]){
+  const plan=blockPlan(n);
+  if(available(state.gates,plan)&&plan.join('')!==gateKeep.join(''))gates[`IN${n}`]=plan;
  }
- if(!state.escalators.some(d=>d.pending))for(const p of combinations(['U','D'])){
-  if(['U','D'].every(dir=>state.escalators.some((e,i)=>e.mode===dir&&p[i]===dir))&&available(state.escalators,p)&&p.join('')!==escKeep.join(''))escalators[p.join('')]=p;
+ if(!state.escalators.some(d=>d.pending))for(const up of [1,2,3]){
+  const plan=PATTERNS[up].map(p=>[...p]).sort((a,b)=>distance(a,escKeep)-distance(b,escKeep))[0];
+  if(['U','D'].every(dir=>state.escalators.some((e,i)=>e.mode===dir&&plan[i]===dir))&&available(state.escalators,plan)&&plan.join('')!==escKeep.join(''))escalators[`UP${up}`]=plan;
  }
  return {gates,escalators};
 }
 export function decisionRequest(state,model='jev-latest'){
  const plans=candidatePlans(state);
  const describe=(kind,p)=>p.map((v,i)=>`${kind==='gates'?'G':'E'}${i+1}=${({I:'entry',O:'exit',B:'bidirectional',U:'up/entry',D:'down/exit'})[v]}`).join(', ');
- const question=kind=>({type:'choice',instructions:`Choose the complete four-${kind} direction plan for this simulated campus entrance, using ONLY the last five 60-second arrival bins and present queues. Minimize total waiting and unfinished demand in BOTH directions. Look at rising/falling recent demand, per-device queues and downstream buffer pressure. A reversal costs time to empty and stop; prefer KEEP if benefit is unclear. A high arrival count is not proof that gate capacity should exceed downstream escalator capacity. Options already respect switching constraints. This is an experimental controller, not an optimality claim.`,criteria:Object.fromEntries(Object.entries(plans[kind]).map(([id,p])=>[id,(id==='KEEP'?'Keep current or already pending targets. ':'Request ')+describe(kind,p)]))});
+ const question=kind=>({type:'choice',instructions:`Choose the next ${kind} direction plan (${kind==='gates'?GATE_COUNT:ESC_COUNT} devices) for this simulated campus entrance, using ONLY the last five 60-second arrival bins and present queues. Minimize total waiting and unfinished demand in BOTH directions. Look at rising/falling recent demand, per-device queues and downstream buffer pressure. A reversal costs time to empty and stop; prefer KEEP if benefit is unclear. A high arrival count is not proof that gate capacity should exceed downstream escalator capacity. Options already respect switching constraints. This is an experimental controller, not an optimality claim.`,criteria:Object.fromEntries(Object.entries(plans[kind]).map(([id,p])=>[id,(id==='KEEP'?'Keep current or already pending targets. ':'Request ')+describe(kind,p)]))});
  return {model,state,questions:{gates:question('gates'),escalators:question('escalators')}};
 }
 export function decodeDecision(response,state,threshold=JEV_CONFIDENCE){
