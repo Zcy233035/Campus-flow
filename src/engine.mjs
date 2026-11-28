@@ -1,17 +1,19 @@
 // Campus Flow Lab — deterministic, exclusion-based microscopic simulation.
 // Units: metres, seconds, people/minute. Geometry is a configurable hypothesis.
-export const VERSION = '1.6.1';
+export const VERSION = '1.7.0';
 export const DT = 0.25;
 export const CELL = 0.5;
 export const BASE = {seed:2340, duration:900, scenario:'morning', scale:1, service:1.5,
   clearance:0.7, walkSpeed:1.25, escalatorSpeed:0.5, bufferCapacity:100,
   gateSwitch:3, escalatorSwitch:12, minHold:60, policy:'baseline', platformFill:0.6,
-  layoutVersion:4, lobbyExtensionWidth:60, lobbyApproachDepth:20, gateXs:[8,12,16,20], gateRow:10, escalatorXs:[8,12,16,20],
+  layoutVersion:5, lobbyExtensionWidth:60, lobbyApproachDepth:20, gateXs:[6,10,14,18,22], gateRow:10, escalatorXs:[8,12,16,20],
   groundWidth:28, groundDepth:24, upperZ:40, upperDepth:12, upperMinX:0, upperMaxX:28,
-  stairStartZ:24, rise:4.2, gates:['B','B','B','B'], escalators:['U','D','D','U']};
+  stairStartZ:24, rise:4.2, gates:['B','B','B','B','B'], escalators:['U','D','D','U']};
+export const GATE_COUNT=5, ESC_COUNT=4;
 export const SCENARIOS = {
   morning:{name:'早高峰',description:'进楼主导，先上升后回落（合成需求）',segments:[[0,60,8],[3,125,12],[7,170,16],[10,105,15],[13,50,10]]},
-  evening:{name:'晚高峰',description:'进出需求同时上升（合成需求）',segments:[[0,35,45],[3,80,90],[7,100,115],[11,65,85],[13,30,50]]},
+  evening:{name:'晚高峰疏散',description:'下课出楼主导，进楼几乎为零（合成需求）',segments:[[0,6,45],[3,8,130],[5,10,170],[9,10,140],[12,8,55]]},
+  noon:{name:'午间双向',description:'进出需求同时上升，出略多（合成需求）',segments:[[0,35,45],[3,80,90],[7,100,115],[11,65,85],[13,30,50]]},
   pulse:{name:'集中到达',description:'短时突发流量及恢复（合成需求）',segments:[[0,25,15],[3,200,25],[5,35,20],[9,30,175],[11,30,35]]},
   quiet:{name:'平峰',description:'低需求，用于检查基本通行（合成需求）',segments:[[0,15,12]]},
 };
@@ -22,7 +24,7 @@ export function validateConfig(c){
   for(const k of ['duration','service','walkSpeed','escalatorSpeed','bufferCapacity','gateSwitch','escalatorSwitch','minHold'])
     if(!Number.isFinite(c[k])||c[k]<=0)throw Error(`${k} 必须为正数`);
   if(!Number.isFinite(c.scale)||!['baseline','balanced','adaptive','jev'].includes(c.policy))throw Error('需求倍率或控制策略无效');
-  if(c.layoutVersion!==4)throw Error('布局版本不兼容，请使用示意图转弯大厅的 v4 配置');
+  if(c.layoutVersion!==5)throw Error('布局版本不兼容，请使用五闸机对四扶梯的 v5 配置');
   if(!Number.isInteger(c.lobbyApproachDepth)||c.lobbyApproachDepth<4||c.lobbyApproachDepth>80)throw Error('转弯通道宽度须为 4–80 的整数网格');
   if(!Number.isInteger(c.lobbyExtensionWidth)||c.lobbyExtensionWidth<0||c.lobbyExtensionWidth>120)throw Error('右侧大厅延伸须为 0–120 的整数网格');
   for(const k of ['groundWidth','groundDepth','upperZ','upperDepth','upperMinX','upperMaxX','stairStartZ','gateRow'])if(!Number.isInteger(c[k])||c[k]<0||c[k]>160)throw Error('空间坐标须为 0–160 的整数网格');
@@ -34,14 +36,14 @@ export function validateConfig(c){
   if(c.duration>7200||c.bufferCapacity>1000||c.scale<0||c.scale>5)throw Error('时长、人数或需求倍率超出允许范围');
   if(c.service<0.25||c.walkSpeed>2||c.escalatorSpeed>1.2)throw Error('服务/速度参数超出模型支持范围');
   if(!Number.isInteger(c.seed))throw Error('随机种子必须为整数');
-  if(c.gateXs.length!==4||new Set(c.gateXs).size!==4||c.escalatorXs.length!==4||new Set(c.escalatorXs).size!==4)throw Error('必须有四个互不重叠的闸机和扶梯');
+  if(c.gateXs.length!==GATE_COUNT||new Set(c.gateXs).size!==GATE_COUNT||c.escalatorXs.length!==ESC_COUNT||new Set(c.escalatorXs).size!==ESC_COUNT)throw Error('必须有五座闸机和四座扶梯，且各自互不重叠');
   if(c.gateXs.some(x=>!Number.isInteger(x)||x<2||x>c.groundWidth-2))throw Error('闸机位置超出平面');
   if(c.gateXs.some((x,i)=>i&&x-c.gateXs[i-1]<2))throw Error('闸机必须按位置排序，间距至少 1 米');
   if(c.gateRow<4||c.gateRow>=c.stairStartZ-3)throw Error('闸机与扶梯缓冲区过短');
   if(c.escalatorXs.some((z,i)=>!Number.isInteger(z)||z<c.upperMinX+1||z>=c.upperMaxX-1||(i&&z-c.escalatorXs[i-1]<3)))throw Error('扶梯位置或间距无效');
   if(c.upperZ<=c.stairStartZ||c.rise<=0||c.rise>8)throw Error('楼层高差/扶梯长度无效');
-  if(c.gates.length!==4||!c.gates.every(v=>['I','O','B'].includes(v))||!c.gates.some(v=>v!=='O')||!c.gates.some(v=>v!=='I'))throw Error('闸机配置必须保留双向通路');
-  if(c.escalators.length!==4||!c.escalators.every(v=>['U','D'].includes(v))||!c.escalators.includes('U')||!c.escalators.includes('D'))throw Error('扶梯配置必须保留上下行');
+  if(c.gates.length!==GATE_COUNT||!c.gates.every(v=>['I','O','B'].includes(v))||!c.gates.some(v=>v!=='O')||!c.gates.some(v=>v!=='I'))throw Error('闸机配置必须保留双向通路');
+  if(c.escalators.length!==ESC_COUNT||!c.escalators.every(v=>['U','D'].includes(v))||!c.escalators.includes('U')||!c.escalators.includes('D'))throw Error('扶梯配置必须保留上下行');
   return c;
 }
 export function config(overrides={}){if(['upperX','stairStartX','escalatorRows'].some(k=>k in overrides))throw Error('旧版侧向布局已撤回，请重新导出 v2 正对布局配置');return validateConfig({...structuredClone(BASE),...structuredClone(overrides)});}
@@ -65,20 +67,30 @@ export function arrivals(c){
   }return list.sort((a,b)=>a.at-b.at||a.id-b.id);
 }
 export const FIXED_SPLIT=['U','D','D','U'];
+// Strategies 2/3/4 start from the fixed layout: left two gates exit, the three right-hand gates
+// enter (right = entering students' right, +x); left pair of escalators down, right pair up.
+export const FIXED_ESCALATORS=['D','D','U','U'], FIXED_GATES=['O','O','I','I','I'];
 export const FLOW_WINDOW=300, FLOW_INTERVAL=30, FLOW_HYSTERESIS=0.65, FLOW_MIN_SAMPLE=20;
 // Escalator patterns per number of up units, in preference order (ties broken by fewest changes first).
 export const PATTERNS={1:['UDDD','DDDU','DUDD','DDUD'],2:['UDDU','UUDD','DDUU','UDUD','DUDU','DUUD'],3:['UUDU','UDUU','UUUD','DUUU']};
 export function flowPlan(inCount,outCount,current,currentGates=null){
-  // Strategy 4: share of arrivals in the last five minutes -> number of up escalators (1-3); each
-  // gate follows the escalator in front of it (up -> entry, down -> exit). Hysteresis avoids
-  // flapping at bucket boundaries; tiny samples (e.g. after the peak) never trigger a change.
+  // Strategy 4: share of arrivals in the last five minutes sets two independent splits — the number
+  // of up escalators (1-3 of four) and the number of entry gates (1-4 of five). Five gates do not
+  // map onto four escalators, so a gate never "follows" an escalator: the entry block is always the
+  // right-hand block, which is also how the fixed layout is defined. Hysteresis avoids flapping at
+  // bucket boundaries; tiny samples (e.g. after the peak) never trigger a change.
   const total=inCount+outCount,now=current.filter(m=>m==='U').length;if(total<FLOW_MIN_SAMPLE)return null;
   const share=inCount/total,want=Math.min(3,Math.max(1,Math.round(share*4)));
   const keep=want===now||Math.abs(share*4-now)<=FLOW_HYSTERESIS,diff=p=>p.filter((m,i)=>m!==current[i]).length;
   const escalators=keep?[...current]:PATTERNS[want].map(p=>[...p]).sort((a,b)=>diff(a)-diff(b))[0];
-  const gates=escalators.map(m=>m==='U'?'I':'O');
-  if(!diff(escalators)&&currentGates&&gates.every((m,i)=>m===currentGates[i]))return null;
-  return {share,up:keep?now:want,escalators,gates};
+  const wantIn=Math.min(GATE_COUNT-1,Math.max(1,Math.round(share*GATE_COUNT)));
+  const nowIn=currentGates?currentGates.filter(m=>m==='I').length:0;
+  const keepGates=Boolean(currentGates)&&!currentGates.includes('B')&&
+    (wantIn===nowIn||Math.abs(share*GATE_COUNT-nowIn)<=FLOW_HYSTERESIS);
+  const gates=keepGates?[...currentGates]:Array.from({length:GATE_COUNT},(_,i)=>i>=GATE_COUNT-wantIn?'I':'O');
+  const escChanged=Boolean(diff(escalators)),gateChanged=!currentGates||gates.some((m,i)=>m!==currentGates[i]);
+  if(!escChanged&&!gateChanged)return null;
+  return {share,up:keep?now:want,gatesIn:keepGates?nowIn:wantIn,escalators,gates};
 }
 export class Simulation {
   constructor(overrides={},events=null){
@@ -89,10 +101,11 @@ export class Simulation {
     this.gates=this.c.gates.map((mode,i)=>({i,mode,pending:null,occupied:null,until:0,lastDir:null,lastRelease:-100,lastChange:-1000,count:0}));
     this.escalators=this.c.escalators.map((mode,i)=>({i,mode,pending:null,until:0,riders:[],lastChange:-1000,count:0}));
     this.byId=new Map();this.gateAtX=new Map(this.c.gateXs.map((x,i)=>[x,i]));this.escAtX=new Map(this.c.escalatorXs.map((x,i)=>[x,i]));
-    // Strategy 1 (baseline): fixed bidirectional gates. Strategy 2 (balanced): fixed half/half,
-    // gate i aligned with escalator i (up->entry, down->exit) so the two streams do not cross.
-    if(this.c.policy==='baseline')this.gates.forEach(g=>g.mode='B');
-    if(this.c.policy==='balanced'){FIXED_SPLIT.forEach((m,i)=>this.escalators[i].mode=m);this.gates.forEach((g,i)=>g.mode=FIXED_SPLIT[i]==='U'?'I':'O');}
+    // Strategy 1 (baseline): five bidirectional gates; escalators keep the original
+    // outer-up / inner-down split. Strategies 2/3/4 start from the fixed split (left two gates exit,
+    // right three enter; left pair down, right pair up) and may only change directions afterwards.
+    if(this.c.policy==='baseline'){this.gates.forEach(g=>g.mode='B');FIXED_SPLIT.forEach((m,i)=>this.escalators[i].mode=m);}
+    if(this.c.policy!=='baseline'){FIXED_GATES.forEach((m,i)=>this.gates[i].mode=m);FIXED_ESCALATORS.forEach((m,i)=>this.escalators[i].mode=m);}
   }
   cellOK(l,x,z){const c=this.c;
     if(l===1)return x>=c.upperMinX&&x<c.upperMaxX&&z>=c.upperZ&&z<c.upperZ+c.upperDepth;
@@ -168,7 +181,7 @@ export class Simulation {
     return null;
   }
   requestGates(modes,source='manual'){
-    if(modes.length!==4||!modes.every(v=>['I','O','B'].includes(v))||!modes.some(v=>v!=='O')||!modes.some(v=>v!=='I'))return false;
+    if(modes.length!==GATE_COUNT||!modes.every(v=>['I','O','B'].includes(v))||!modes.some(v=>v!=='O')||!modes.some(v=>v!=='I'))return false;
     if(this.gates.every((g,i)=>g.mode===modes[i]&&!g.pending))return false;
     this.desiredGates=[...modes];this.stageGates();
     this.decisions.push({time:this.t,type:'gate',source,modes:[...modes]});this.eventLog.push(`${Math.round(this.t)}s · 闸机目标 ${modes.join('/')}，分阶段清空切换`);return true;
@@ -184,7 +197,7 @@ export class Simulation {
     if(this.gates.every((g,i)=>g.mode===modes[i]&&!g.pending))this.desiredGates=null;
   }
   requestEscalators(modes,source='manual'){
-    if(modes.length!==4||!modes.every(v=>['U','D'].includes(v))||!modes.includes('U')||!modes.includes('D'))return false;
+    if(modes.length!==ESC_COUNT||!modes.every(v=>['U','D'].includes(v))||!modes.includes('U')||!modes.includes('D'))return false;
     for(const dir of ['U','D'])if(!this.escalators.some((e,i)=>!e.pending&&e.mode===dir&&modes[i]===dir))return false;
     let changed=false;this.escalators.forEach((e,i)=>{if(e.mode!==modes[i]&&!e.pending&&this.t-e.lastChange>=this.c.minHold){e.pending=modes[i];e.until=Infinity;changed=true;}});
     if(changed){this.decisions.push({time:this.t,type:'escalator',source,modes:[...modes]});this.eventLog.push(`${Math.round(this.t)}s · 扶梯停止接客，清空后切换`);}return changed;

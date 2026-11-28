@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.7 (2026-11-28)
+
+- **Five gates** (x = 3.25 … 11.25 m) facing four escalators; `GATE_COUNT` / `ESC_COUNT` replace
+  hard-coded counts. Layout version 5.
+- **Fixed layout ②:** left two gates exit, right three enter; left pair of escalators down, right
+  pair up. Strategies ③ and ④ start from it. ① keeps all-two-way gates with U D D U escalators.
+- **Strategy ④** sets the number of up escalators (1–3) and entry gates (1–4, right-hand block)
+  independently, each with hysteresis.
+- **Strategy ③ controls every device:** one Jev Choice question per gate (I/O/B) and escalator
+  (U/D) that may change, combined into the most probable legal combination.
+- **Scenarios:** new two-way `noon` (the old evening profile); `evening` is now an exit-heavy
+  dismissal.
+- Geometry, strategies ①②④ and scenarios by a teammate (v1.7 zip); per-device Jev, OpenRouter
+  integration and merge in this repository.
+
 ## v1.6.1 (2026-11-28)
 
 - Strategy 3 now calls Jev 1.14 through the OpenRouter Decisions API (`OPENROUTER_API_KEY`);

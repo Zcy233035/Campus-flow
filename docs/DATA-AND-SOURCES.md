@@ -6,7 +6,8 @@
 |---|---|---|
 | Gates were moved inside, in front of the YEUNG escalators | Ming Pao, 2025-11-05 (https://mpgba.com/港五所大学校园管制-城大闸机迁室内/) | Reported; the article mentions five gate groups, the model uses four passages |
 | Four parallel escalators linking 3/F and the 4/F concourse | 2014 photo, Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:EscalutorsInCityUHK20140324.jpg); PyCon HK 2025 access guide (https://www.pycon.hk/2025/access-guide) | Supports the escalator arrangement only (both predate the gate move) |
-| Gates directly face the escalators; four bidirectional gates; outer escalators up, inner down (U D D U) | On-site description by a group member | Not surveyed |
+| Gates directly face the escalators; outer escalators up, inner down (U D D U) as the original layout | On-site description by a group member | Not surveyed |
+| Five gate passages (v1.7) | Group design decision; the Ming Pao article mentions five gate groups | Design assumption, not surveyed |
 | Approach from Festival Walk into YEUNG | CityU entrance guide (https://www.ee.cityu.edu.hk/skltmw/gsmm2024/guidetoCityU.pdf) | Context only |
 | Platform sizes, corridor length, rise, gate–escalator distance | None | Editable assumptions |
 
@@ -17,8 +18,9 @@ No construction drawings or measured dimensions were obtained. `data/assumed-flo
 
 No observed pedestrian counts exist. Demand comes in two forms:
 
-1. **Synthetic scenarios** (`morning`, `evening`, `pulse`, `quiet` in `src/engine.mjs`): segmented
-   Poisson rates chosen to exercise the strategies (inbound-heavy, two-way, a surge that flips direction).
+1. **Synthetic scenarios** (`morning`, `noon`, `evening`, `pulse`, `quiet` in `src/engine.mjs`):
+   segmented Poisson rates chosen to exercise the strategies: inbound-heavy morning, two-way noon,
+   exit-heavy evening dismissal (since v1.7), a surge that flips direction, and a quiet check.
 2. **Fixed-total stress peaks**: N people per direction, symmetric triangular arrival profile over
    20 minutes (08:50–09:10, peak 09:00), then 20 minutes of observation.
 

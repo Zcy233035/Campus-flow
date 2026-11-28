@@ -1,54 +1,54 @@
 # Strategy 3: Jev decision model
 
-Jev is TypeSafe's "System One" decision model. Instead of generating text, it answers a typed
-question about a `state`; for a **Choice** question it returns the chosen option, a probability for
+Jev is TypeSafe's "System One" decision model. Instead of generating text, it answers typed
+questions about a `state`; for a **Choice** question it returns the chosen option, a probability for
 every option and a confidence value. We call Jev 1.14 (`typesafe/jev-1.14`) through the
 **OpenRouter Decisions API** (`POST https://openrouter.ai/api/alpha/decisions`), which uses the same
 request/response contract as TypeSafe's own API. Direct TypeSafe access is still supported.
 
-## Decision loop
+## Decision loop (v1.7: per-device control)
 
-- First 300 simulated seconds: keep the initial configuration (gates B B B B, escalators U D D U).
+- First 300 simulated seconds: keep the fixed layout ② (gates O O I I I, escalators D D U U).
 - From 300 s, every 30 s, send the `state`: arrivals in the last 300 s as five 60-second bins
-  (in/out), current queues including people still outside, buffer occupancy, and each gate's and
-  escalator's direction, pending change, local queue and remaining minimum-hold time. Future
-  arrivals, the schedule, the peak time and the planned total are never sent.
-- One Choice question, at most 7 options, written as plain descriptions:
+  (in/out), current queues including people still outside, buffer occupancy, and for each gate and
+  escalator its position, direction, pending change, local queue and remaining minimum-hold time.
+  Future arrivals, the schedule, the peak time and the planned total are never sent.
+- **One request, one Choice question per device that may change:** `G1`–`G5` choose
+  `I` (entry) / `O` (exit) / `B` (two-way); `E1`–`E4` choose `U` / `D`. A device that is switching
+  or still inside its 60-second hold is not asked and keeps its direction. Every question carries
+  the same description of the entrance, capacities, switching costs and goal (lowest total waiting
+  in both directions); the state is shared.
+- **Combining the answers.** Independent answers can be illegal together (e.g. all five gates
+  "exit", or all four escalators "up"). The decoder enumerates every gate combination with at least
+  one entry-capable and one exit-capable gate, and every escalator combination that keeps a
+  currently running escalator in each direction, and applies the one with the highest joint
+  probability (product of the per-device probabilities). When this differs from Jev's raw answers
+  the decision is marked `repaired`.
+- The chosen directions go through the same staged switching logic as every other strategy.
+  Per-device confidence is recorded. `JEV_MIN_CONFIDENCE` (default 0) can make a device keep its
+  direction when Jev's confidence for it is lower.
+- The simulation clock is frozen during a call. Responses are validated (every asked device
+  answered, probabilities sum to 1, choice matches the probabilities, state still fresh). Missing
+  key, timeout, invalid output or HTTP error: no change, the error is logged and the run pauses.
+  There is no silent fallback to another strategy. If no device may change, no call is made.
 
-  | Option | Escalators | Gates |
-  |---|---|---|
-  | `KEEP` | current | current |
-  | `UP1_FOLLOW` / `UP2_FOLLOW` / `UP3_FOLLOW` | 1 / 2 / 3 up (fewest changes from now) | follow escalators (up → entry, down → exit) |
-  | `UP1_TWOWAY` / `UP2_TWOWAY` / `UP3_TWOWAY` | 1 / 2 / 3 up | all two-way |
+Unlike ④, which only sets two numbers (entry gates, up escalators) with fixed positions, Jev can
+set any legal combination, so ③ vs ④ compares "AI with full control" against "a simple rule", not
+the two deciders on an identical action space.
 
-  This is the same action space as strategy ④ plus the two-way-gate variants, so ③ and ④ differ
-  only in who decides. Options that would break a switching constraint (keep an up and a down
-  escalator, minimum hold, no editing of a pending change) are removed before the call.
-- Jev's top choice is applied through the same staged switching logic as every other strategy.
-  The confidence is recorded for every decision. A minimum confidence can be set with
-  `JEV_MIN_CONFIDENCE` (default 0, i.e. act on the top choice).
-- The simulation clock is frozen during a call. Responses are validated (shape, probabilities sum
-  to 1, choice is a candidate, state still fresh). Missing key, timeout, invalid output or HTTP
-  error: no change, the error is logged and the run pauses. There is no silent fallback to another
-  strategy.
+Code: `src/jev-control.mjs` (state, questions, decoding, controller), `src/jev-api.mjs`
+(OpenRouter / TypeSafe HTTP), `server.mjs` (local bridge for the browser).
 
-Code: `src/jev-control.mjs` (state, candidates, question, validation, controller),
-`src/jev-api.mjs` (OpenRouter / TypeSafe HTTP), `server.mjs` (local bridge for the browser).
+## Earlier designs and what they taught us
 
-## What we learned while setting it up
-
-Two earlier designs made Jev useless in practice, which is worth knowing for anyone using
-decision models:
-
-1. **79 + 9 options and KEEP-leaning wording.** The first version asked two questions (all 79 legal
-   four-gate plans and 9 escalator plans) and told the model to "prefer KEEP if the benefit is
-   unclear". In the 29,000-person morning peak Jev chose `KEEP` in all 30 decisions we traced, even
-   with 97% of recent arrivals inbound: `KEEP` held 0.3–0.7 of the probability and every other
-   option 0.02–0.05.
-2. **A 0.65 confidence gate.** With the 7-option question Jev mostly picked the sensible
-   `UP3_FOLLOW`, but with confidence 0.15–0.35 (probability split between `UP3_FOLLOW`, `KEEP` and
-   `UP3_TWOWAY`). The inherited, never-calibrated 0.65 gate therefore blocked every change, so the
-   strategy behaved exactly like fixed strategy ①.
+1. **v1.5–v1.6: 79 gate plans + 9 escalator plans, KEEP-leaning wording.** In the 29,000-person
+   morning peak Jev chose `KEEP` in all 30 traced decisions, even with 97% of recent arrivals
+   inbound; every non-KEEP option had probability 0.02–0.05.
+2. **0.65 confidence gate.** With a 7-option plan question Jev mostly picked the sensible "3 up"
+   plan but with confidence 0.15–0.35, so the uncalibrated 0.65 gate blocked every change.
+3. **v1.6.1: one 7-option plan question, act on the top choice.** Jev usually switched once early to
+   three up escalators and then answered `KEEP`; it tied with ④ in sustained one-sided peaks and
+   lost when the flow reversed (results in git history, commit `76071a1`).
 
 ## Running it
 
@@ -60,9 +60,9 @@ npm run serve:jev           # open http://127.0.0.1:8890, choose strategy ③
 npm run experiments:jev     # batch comparison including Jev
 ```
 
-Cost on OpenRouter: about 4,800 input tokens per decision, ≈ $0.0002. A 40-minute run makes 70
-decisions; the full batch (5 scenarios × 5 seeds) is about 1,750 decisions, well under $1. Jev runs
-are executed five at a time (`JEV_CONCURRENCY`) because they mostly wait on the network.
+Cost on OpenRouter: about 5,000 input tokens per decision (all nine questions in one request),
+≈ $0.0002. A 40-minute run makes 70 decisions. Jev runs are executed five at a time
+(`JEV_CONCURRENCY`) because they mostly wait on the network.
 
 The local server binds to 127.0.0.1 only, serves only the built page, a status route and the
 decision route, requires a same-origin JSON POST, limits the body size and allows one upstream
