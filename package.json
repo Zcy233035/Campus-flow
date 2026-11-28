@@ -1,6 +1,6 @@
 {
   "name": "campus-flow-lab",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Offline 3D pedestrian-flow simulator comparing gate/escalator direction strategies at a campus entrance (GE2340 project)",
   "scripts": {
     "build": "node build.mjs",

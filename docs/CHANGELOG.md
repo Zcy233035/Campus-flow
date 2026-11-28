@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.1 (2026-11-28)
+
+- Strategy 3 now calls Jev 1.14 through the OpenRouter Decisions API (`OPENROUTER_API_KEY`);
+  direct TypeSafe access still works.
+- Jev is asked one plain-language Choice question with at most 7 options (same action space as
+  strategy 4 plus two-way-gate variants) and its top choice is applied. The old two-question,
+  79 + 9-option design and the 0.65 confidence gate made Jev keep everything unchanged
+  (details in `docs/JEV.md`).
+- First real Jev results in `results/`.
+
 ## v1.6 (2026-11-23)
 
 - **Fixed gridlock.** v1.5 completions fell as demand rose (29,000 arrivals → 235 completed in 40 min).

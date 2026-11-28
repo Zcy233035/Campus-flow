@@ -1,6 +1,6 @@
 // Campus Flow Lab — deterministic, exclusion-based microscopic simulation.
 // Units: metres, seconds, people/minute. Geometry is a configurable hypothesis.
-export const VERSION = '1.6.0';
+export const VERSION = '1.6.1';
 export const DT = 0.25;
 export const CELL = 0.5;
 export const BASE = {seed:2340, duration:900, scenario:'morning', scale:1, service:1.5,
@@ -67,7 +67,7 @@ export function arrivals(c){
 export const FIXED_SPLIT=['U','D','D','U'];
 export const FLOW_WINDOW=300, FLOW_INTERVAL=30, FLOW_HYSTERESIS=0.65, FLOW_MIN_SAMPLE=20;
 // Escalator patterns per number of up units, in preference order (ties broken by fewest changes first).
-const PATTERNS={1:['UDDD','DDDU','DUDD','DDUD'],2:['UDDU','UUDD','DDUU','UDUD','DUDU','DUUD'],3:['UUDU','UDUU','UUUD','DUUU']};
+export const PATTERNS={1:['UDDD','DDDU','DUDD','DDUD'],2:['UDDU','UUDD','DDUU','UDUD','DUDU','DUUD'],3:['UUDU','UDUU','UUUD','DUUU']};
 export function flowPlan(inCount,outCount,current,currentGates=null){
   // Strategy 4: share of arrivals in the last five minutes -> number of up escalators (1-3); each
   // gate follows the escalator in front of it (up -> entry, down -> exit). Hysteresis avoids

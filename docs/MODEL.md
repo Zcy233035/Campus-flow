@@ -82,7 +82,7 @@ keeps a new direction for at least 60 s. Real reversal procedures need engineeri
 |---|---|---|---|---|
 | 1 | `baseline` | B B B B | U D D U | none |
 | 2 | `balanced` | I O O I (each gate follows the escalator in front of it) | U D D U | none |
-| 3 | `jev` | chosen by the Jev model | chosen by the Jev model | every 30 s after 300 s |
+| 3 | `jev` | Jev 1.14 picks one of ≤ 7 plans (see `JEV.md`) | same plan | every 30 s after 300 s |
 | 4 | `adaptive` | follow escalators (U→I, D→O) | 1–3 up, from the last 5 min of arrivals | every 30 s after 300 s |
 
 Strategies 3 and 4 receive the **same information on the same schedule**: nothing during the first
