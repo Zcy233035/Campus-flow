@@ -2,7 +2,15 @@
 
 An offline 3D pedestrian-flow simulator for the CityU YEUNG 3/F entrance (public hall → five access
 gates → four escalators to 4/F). It compares **four ways of setting gate and escalator directions**
-on identical, seeded crowds. GE2340 *AI: Past, Present, and Future* course project, Semester A 2026/27.
+on identical, seeded crowds.
+
+**Why.** Students queue at this entrance every morning, and a crowd beside moving escalators is a
+safety question as well as a nuisance. We set out to shorten the queue without building anything:
+observe the entrance, model it, and test which direction settings keep people moving. The project
+is a student initiative at City University of Hong Kong, led by Chenyu Zhu. Everything is open so
+that the university, or anyone with a similar entrance, can check the work and take it further.
+
+Public page with a playable model: `index.html` (source in `site/`, build with `npm run build:site`).
 
 ![Simulator: morning peak under strategy 4](results/screenshot-v1.7.jpg)
 

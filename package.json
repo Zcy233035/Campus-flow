@@ -1,7 +1,7 @@
 {
   "name": "campus-flow-lab",
   "version": "1.7.0",
-  "description": "Offline 3D pedestrian-flow simulator comparing gate/escalator direction strategies at a campus entrance (GE2340 project)",
+  "description": "Open pedestrian-flow simulator comparing gate/escalator direction strategies at a campus entrance (student initiative, CityU)",
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
@@ -10,7 +10,8 @@
     "experiments:jev": "node --env-file-if-exists=.env experiments.mjs",
     "geometry": "node geometry-export.mjs",
     "serve": "python3 -m http.server 8765 --bind 127.0.0.1 --directory dist",
-    "serve:jev": "node --env-file-if-exists=.env server.mjs"
+    "serve:jev": "node --env-file-if-exists=.env server.mjs",
+    "build:site": "esbuild site/figures.js --bundle --minify --format=iife --target=es2020 --outfile=site.js"
   },
   "author": "",
   "license": "ISC",
